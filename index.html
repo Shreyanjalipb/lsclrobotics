@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WONDER STEM® | LSCL Robotics Pvt. Ltd. — Robotics, STEM &amp; AI Education</title>
+  <meta name="description" content="WONDER STEM® by LSCL Robotics Pvt. Ltd. brings hands-on robotics, STEM and AI education to schools. LEARN • INNOVATE • EXCEL." />
+  <meta name="theme-color" content="#050608" id="theme-color" />
+  <script>
+    (function () {
+      var theme = localStorage.getItem("ws-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("hero-intro");
+      }
+    })();
+  </script>
+  <meta property="og:title" content="WONDER STEM® | LSCL Robotics Pvt. Ltd." />
+  <meta property="og:description" content="Empowering young minds with hands-on robotics education for a smarter, innovative tomorrow." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero-robot.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#050608",
+            panel: "#101318",
+            brand: "#FF6500",
+            glow: "#FF8A24",
+            electric: "#00BFFF",
+            mute: "#B8BEC8"
+          },
+          fontFamily: {
+            display: ["Space Grotesk", "sans-serif"],
+            body: ["Outfit", "sans-serif"],
+            tech: ["Orbitron", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=76" />
+</head>
+<body class="font-body antialiased">
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <div class="page-ambient" aria-hidden="true">
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-orange"></div>
+    <div class="circuit-overlay"></div>
+  </div>
+  <canvas id="network-bg" class="network-canvas" aria-hidden="true"></canvas>
+
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <div class="logo-cluster">
+        <a href="#home" class="logo-link" aria-label="WONDER STEM home">
+          <img src="assets/images/logo.jpg" alt="WONDER STEM® LSCL Robotics Pvt. Ltd." class="logo-img" width="280" height="64" />
+        </a>
+        <span class="logo-doll" aria-hidden="true">
+          <img src="assets/images/chat-robot.png" alt="" />
+        </span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#home" data-nav="home" class="nav-link is-active">Home</a>
+        <a href="#solution" data-nav="solution" class="nav-link">Our Solution</a>
+        <a href="#programs" data-nav="programs" class="nav-link">Programs</a>
+        <a href="#schools" data-nav="schools" class="nav-link">Client Schools</a>
+        <a href="#gallery" data-nav="gallery" class="nav-link">Gallery</a>
+        <a href="#about" data-nav="about" class="nav-link">About Us</a>
+        <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M18 12.5A7.5 7.5 0 1 1 11.5 5 6 6 0 0 0 18 12.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <a href="#contact" class="btn-enquire" data-open-enquiry>Enquire Now <span class="enquire-circle" aria-hidden="true">→</span></a>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#solution" data-nav="solution">Our Solution</a>
+      <a href="#programs" data-nav="programs">Programs</a>
+      <a href="#schools" data-nav="schools">Client Schools</a>
+      <a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#about" data-nav="about">About Us</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#contact" class="btn-enquire mobile-enquire" data-open-enquiry>Enquire Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-banner">
+      <div class="banner-stage">
+        <img src="assets/images/banner-hero.jpg" alt="" class="banner-bg" />
+        <div class="orange-lines" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="oglow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#FF6500"/>
+                <stop offset="1" stop-color="#FF6500" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="oline" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.2" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g fill="none" stroke="#FF6500" stroke-linejoin="round" stroke-linecap="square" filter="url(#oline)">
+              <polyline points="0,610 210,540 250,780" stroke-width="5"/>
+              <polyline points="0,650 190,590 230,800" stroke-width="3"/>
+              <polyline points="0,820 180,780 118,900" stroke-width="4"/>
+              <polyline points="1440,610 1230,540 1190,780" stroke-width="5"/>
+              <polyline points="1440,650 1250,590 1210,800" stroke-width="3"/>
+              <polyline points="1440,820 1260,780 1322,900" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-main">
+          <div class="hero-copy" data-hero-intro>
+            <p class="hero-kicker"><span></span> LEARN • INNOVATE • EXCEL</p>
+            <h1 class="hero-title">
+              <span class="type-line" data-type="Robotics as the Tool."></span>
+              <span class="type-line accent" data-type="STEM as the Outcome."></span>
+            </h1>
+            <p class="hero-lead">
+              Empowering young minds with hands-on robotics education for a smarter, innovative tomorrow.
+            </p>
+            <div class="hero-cta">
+              <a href="#programs" class="btn-primary">Explore Our Programs <span class="enquire-circle" aria-hidden="true">→</span></a>
+              <button type="button" class="btn-ghost" id="watch-video-btn" aria-haspopup="dialog">
+                <span class="play-icon" aria-hidden="true"></span>
+                Watch Video
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#solution" class="scroll-down" aria-label="Scroll down to Our Solution">
+          <span class="scroll-mouse" aria-hidden="true">
+            <span class="scroll-wheel"></span>
+          </span>
+          <span class="scroll-label">Scroll Down</span>
+          <span class="scroll-chevrons" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </a>
+
+        <div class="stats-wrap">
+          <svg class="stats-shape" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="42,2 1158,2 1198,75 1158,148 42,148 2,75" fill="#0a0c12" stroke="#FF6500" stroke-width="2.4"/>
+          </svg>
+          <div class="stats-hex" data-stats>
+          <span class="stats-dots" aria-hidden="true"></span>
+          <article class="stat-cell">
+            <svg class="stat-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-7 10.18v4L12 21l7-3.82v-4L12 17l-7-3.82Z"/></svg>
+            <p class="stat-value" data-count="20" data-suffix="+">20+</p>
+            <p class="stat-label">Years of<br>Experience</p>
+          </article>
+          <article class="stat-cell">
+            <svg class="stat-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9v2h2v10h5v-6h8v6h5V11h2V9L12 3Z"/></svg>
+            <p class="stat-value" data-count="100" data-suffix="+">100+</p>
+            <p class="stat-label">Robotics Centres<br>in Japan</p>
+          </article>
+          <article class="stat-cell">
+            <svg class="stat-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3ZM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+            <p class="stat-value" data-count="30" data-suffix="+">30+</p>
+            <p class="stat-label">Partner Schools<br>in India</p>
+          </article>
+          <article class="stat-cell">
+            <svg class="stat-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10v5a5 5 0 0 1-4 4.9V16h3v2H8v-2h3v-2.1A5 5 0 0 1 7 9V4Zm12 1h2a2 2 0 0 1 2 2h-4V5ZM3 7a2 2 0 0 1 2-2h2v4H5a2 2 0 0 1-2-2Z"/></svg>
+            <p class="stat-value" data-count="20000" data-suffix="+" data-format="comma">20,000+</p>
+            <p class="stat-label">Students Trained</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution" class="solution-banner">
+      <div class="solution-bg" aria-hidden="true">
+        <span class="sol-line sol-line-l"></span>
+        <span class="sol-line sol-line-r"></span>
+      </div>
+      <div class="solution-inner">
+        <div class="solution-content">
+          <div class="section-head reveal">
+            <p class="solution-kicker"><span></span> Our Solution</p>
+            <h2>STEM education through <em>creative computing</em> &amp; robotics.</h2>
+            <p class="section-lead">
+              Children are natural investigators, inclined to explore, build, test and refine. Wonder STEM channels this instinct through professional robotics tools — sensors, motors and an intuitive programming language — so that science, mathematics and engineering are acquired through construction rather than memorisation.
+            </p>
+          </div>
+
+          <div class="solution-arm" aria-hidden="true">
+            <span class="arm-bloom"></span>
+            <img src="assets/images/solution-arm.png" alt="" />
+          </div>
+
+          <div class="philosophy-grid">
+            <article class="philosophy-card reveal">
+              <p class="philosophy-num">01</p>
+              <p class="philosophy-tag">Constructionism</p>
+              <h3>Learning by doing</h3>
+              <p>Grounded in Prof. Seymour Papert’s (MIT) constructionist philosophy: when students construct something tangible — a robot or a program — mathematics and science become working tools, and new understanding develops through the act of building.</p>
+            </article>
+            <article class="philosophy-card reveal">
+              <p class="philosophy-num">02</p>
+              <p class="philosophy-tag">Hands-on kits</p>
+              <h3>Sense, build, program</h3>
+              <p>Students assemble models, integrate sensors and motors, connect to a computer, and configure behaviours using an intuitive programming tool — designing, testing and refining sequences to produce responsive robotic behaviour.</p>
+            </article>
+            <article class="philosophy-card reveal">
+              <p class="philosophy-num">03</p>
+              <p class="philosophy-tag">Open-ended</p>
+              <h3>Problem-finding, not answer-keys</h3>
+              <p>Our curriculum is structured as an open-ended, problem-finding and problem-solving discipline — students engage as young scientists and technical investigators, arriving at their own discoveries through inquiry.</p>
+            </article>
+          </div>
+        </div>
+
+          <div class="method-strip reveal">
+            <div class="method-head">
+              <p class="provide-eyebrow">Project methodology</p>
+              <p class="method-line-title">Start to finish</p>
+            </div>
+            <ol class="method-flow">
+              <li>
+                <span class="method-num">01</span>
+                <strong>Creativity</strong>
+                <span>State the problem</span>
+              </li>
+              <li>
+                <span class="method-num">02</span>
+                <strong>Collaboration</strong>
+                <span>Generate ideas</span>
+              </li>
+              <li>
+                <span class="method-num">03</span>
+                <strong>Innovation</strong>
+                <span>Select a solution</span>
+              </li>
+              <li>
+                <span class="method-num">04</span>
+                <strong>Design</strong>
+                <span>Prepare a design for the challenge</span>
+              </li>
+              <li>
+                <span class="method-num">05</span>
+                <strong>Construction</strong>
+                <span>Build the robot from kit parts</span>
+              </li>
+              <li>
+                <span class="method-num">06</span>
+                <strong>Analysis</strong>
+                <span>Evaluate end results</span>
+              </li>
+              <li>
+                <span class="method-num">07</span>
+                <strong>Communication</strong>
+                <span>Present results</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="fact-row reveal">
+            <article>
+              <p class="fact-kicker">Japan · USA</p>
+              <p>Thailand · Singapore · Sri Lanka · India</p>
+            </article>
+            <article>
+              <p class="fact-kicker">K–10</p>
+              <p>Kindergarten to 10th grade curriculum</p>
+            </article>
+            <article>
+              <p class="fact-kicker">IB · ICSE</p>
+              <p>CBSE &amp; State board integration</p>
+            </article>
+            <article>
+              <p class="fact-kicker">MIT · Tufts</p>
+              <p>Saitama University research partners</p>
+            </article>
+          </div>
+      </div>
+    </section>
+
+    <section id="programs" class="programs-banner">
+      <div class="programs-inner">
+        <div class="programs-top">
+          <div class="programs-copy">
+            <div class="section-head reveal">
+              <p class="solution-kicker"><span></span> Programs</p>
+              <h2>An on-campus program, <em>integrated</em> with your school year.</h2>
+              <p class="section-lead">
+                We invite schools, educational institutions and trusts to introduce this robotics and STEM curriculum on campus. Our approach integrates the school’s existing curriculum with ours, delivering robotics as a structured extracurricular activity throughout the academic year — from Kindergarten through Grade 10, across all boards.
+              </p>
+            </div>
+
+            <div class="program-span reveal">
+              <div class="grade-track" aria-label="From Kindergarten through Grade 10">
+                <span>Kindergarten</span>
+                <span class="grade-rail" aria-hidden="true"></span>
+                <span>Grade 10</span>
+              </div>
+              <ul class="board-pills">
+                <li>IB</li>
+                <li>ICSE</li>
+                <li>CBSE</li>
+                <li>State Boards</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="program-video-frame reveal">
+            <div class="program-video-shell">
+              <video
+                id="program-video"
+                playsinline
+                preload="metadata"
+                controlslist="nodownload"
+                poster="assets/images/How%20Robotics%20Works_.png"
+              >
+                <source src="assets/Videos/FROM%20AN%20IDEA%20TO%20A%20ROBOT!.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="program-video-play" data-play-video="program-video" aria-label="Play From an Idea to a Robot">
+                <img class="program-video-thumb" src="assets/images/How%20Robotics%20Works_.png" alt="" />
+                <span class="program-play-ring" aria-hidden="true">
+                  <span class="program-play-tri"></span>
+                </span>
+              </button>
+            </div>
+          </figure>
+        </div>
+
+        <div class="provide-grid">
+          <article class="provide-card provide-school reveal">
+            <p class="provide-eyebrow">Campus partnership</p>
+            <h3>What the school provides</h3>
+            <ul class="provide-list">
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span>A period in the school timetable</span>
+              </li>
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                </span>
+                <span>A suitable room with furniture &amp; fixtures</span>
+              </li>
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span>Projector &amp; screen, computers or laptops</span>
+              </li>
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 19c.6-3 2.6-5 5-5s4.4 2 5 5M17 11a3 3 0 1 0 0-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 19c-.4-2.2-1.7-3.8-3.4-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span>Student enrolment on a flexible, per-student fee basis</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="provide-card provide-lscl reveal">
+            <p class="provide-eyebrow">Delivered by LSCL</p>
+            <h3>What LSCL Robotics provides</h3>
+            <ul class="provide-list">
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8V6a4 4 0 0 1 8 0v2M9 13h.01M15 13h.01M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span>Required robotic kits for the on-campus robotic lab</span>
+              </li>
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19.5c.8-3.4 3.3-5.2 6.5-5.2s5.7 1.8 6.5 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span>Trained teachers to conduct the STEM-Robotics classes</span>
+              </li>
+              <li>
+                <span class="provide-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h7M9 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span>Curriculum designed for the full academic year</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="program-cta reveal">
+          <a href="#contact" class="btn-primary">Bring this programme to your school <span class="enquire-circle" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="schools" class="section-pad schools-banner">
+      <div class="section-head reveal">
+        <p class="eyebrow">Client Schools</p>
+        <h2>Building partnerships with schools</h2>
+        <p class="section-lead">
+          Partnering with educational institutions to bring robotics and STEM learning into classrooms — including Blooming Buds High School, Hyderabad, and Indus International Schools in Pune and Hyderabad.
+        </p>
+      </div>
+      <div class="schools-marquee reveal" role="region" aria-label="Client school logos">
+        <div class="schools-marquee-track">
+          <img
+            src="assets/images/school-logos-strip.png?v=2"
+            alt="Logos of client schools, including Blooming Buds High School, Hyderabad, and Indus International Schools in Pune and Hyderabad."
+          />
+          <img src="assets/images/school-logos-strip.png?v=2" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-pad section-alt">
+      <div class="section-head reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2>Experience Innovation in Action</h2>
+        <p class="section-lead">Classrooms, kits, workshops and student projects — a glimpse of robotics learning in motion.</p>
+      </div>
+      <div class="gallery-grid">
+        <button class="gallery-item featured reveal" data-gallery-index="0" type="button">
+          <img src="assets/images/gallery/students-building.jpg" alt="Students collaborating to assemble a humanoid classroom robot" />
+          <span class="gallery-caption">Students building robots</span>
+        </button>
+        <button class="gallery-item reveal" data-gallery-index="1" type="button">
+          <img src="assets/images/gallery/robotics-lab.jpg" alt="Robotics classroom laboratory with workbenches, kits and robotic arms" loading="lazy" />
+          <span class="gallery-caption">Robotics classroom</span>
+        </button>
+        <button class="gallery-item reveal" data-gallery-index="2" type="button">
+          <img src="assets/images/gallery/coding-class.jpg" alt="Student programming a robot during a STEM coding session" loading="lazy" />
+          <span class="gallery-caption">Coding workshop</span>
+        </button>
+        <button class="gallery-item reveal" data-gallery-index="3" type="button">
+          <img src="assets/images/gallery/workshop.jpg" alt="Students assembling a robotic claw arm during a workshop" loading="lazy" />
+          <span class="gallery-caption">Hands-on workshop</span>
+        </button>
+        <button class="gallery-item reveal" data-gallery-index="4" type="button">
+          <img src="assets/images/gallery/competition.jpg" alt="Students presenting a robotics project at a school demonstration" loading="lazy" />
+          <span class="gallery-caption">Demonstration day</span>
+        </button>
+        <button class="gallery-item reveal" data-gallery-index="5" type="button">
+          <img src="assets/images/gallery/crawler-robot.jpg" alt="Tracked robotics project with camera and ultrasonic sensors" loading="lazy" />
+          <span class="gallery-caption">Student project</span>
+        </button>
+        <button class="gallery-item reveal" data-gallery-index="6" type="button">
+          <img src="assets/images/gallery/robotics-kits.jpg" alt="Organised robotics kit parts including sensors, motors and controller" loading="lazy" />
+          <span class="gallery-caption">Robotics kits</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="about" class="section-pad about-banner">
+      <div class="about-hero">
+      <div class="about-copy reveal">
+        <p class="eyebrow">About Us</p>
+        <h2>An Indian robotics education company, built on <em>Japanese engineering</em> roots.</h2>
+        <p>
+          Today’s students are more technologically fluent than any generation before them. We believe it is the responsibility of educators — and of society at large — to provide them with the opportunity to explore and learn through direct, hands-on engagement with modern technology.
+        </p>
+        <p>
+          LSCL Robotics Pvt. Ltd., in collaboration with parent company SCCIP, Japan, has developed a distinctive teaching methodology called STEM-Robotic Education. Backed by more than 20 years of combined experience in developing and implementing STEM-robotics education, and over 100 robotic study centers in Japan, the programme is delivered today across Japan, the USA, Thailand, Singapore, Sri Lanka and India — reaching more than 30 schools and 20,000+ students nationally.
+        </p>
+        <p>
+          Our differentiation lies in how we integrate a school’s existing curriculum with ours, delivering robotics as a structured extracurricular component of the academic year — supported by extensive experience building primary, middle and high school STEM-robotics curricula, and strategic alliances with robot manufacturers and leading research institutions worldwide.
+        </p>
+      </div>
+
+      <figure class="about-brain reveal">
+        <img src="assets/images/hero-neural-brain.jpg" alt="Neural network visualisation of STEM-Robotic Education" />
+        <ul class="brain-nodes">
+          <li class="node-japan"><span>Japan</span><small>SCCIP</small></li>
+          <li class="node-india"><span>India</span><small>LSCL</small></li>
+          <li class="node-labs"><span>Labs</span><small>On campus</small></li>
+          <li class="node-office"><span>Bengaluru</span><small>Corporate office</small></li>
+          <li class="node-stem"><span>STEM</span><small>Robotics</small></li>
+          <li class="node-k10"><span>K–10</span><small>Curriculum</small></li>
+        </ul>
+      </figure>
+      </div>
+
+      <ol class="about-timeline">
+        <li class="reveal">
+          <span class="tl-index">01</span>
+          <div class="tl-body">
+            <p class="philosophy-tag">Japan</p>
+            <h3>SCCIP, Japan</h3>
+            <p>Parent company behind the STEM-Robotic Education approach, with 100+ robotic study centers across Japan.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="tl-index">02</span>
+          <div class="tl-body">
+            <p class="philosophy-tag">India</p>
+            <h3>LSCL Robotics Pvt. Ltd.</h3>
+            <p>Brings the Wonder STEM curriculum into Indian schools — 30+ partner schools, 20,000+ students, from Kindergarten to Grade 10.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="tl-index">03</span>
+          <div class="tl-body">
+            <p class="philosophy-tag">On campus</p>
+            <h3>Dedicated robotics labs</h3>
+            <p>Labs set up directly inside partner schools, run by trainers certified on the Wonder STEM curriculum.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="tl-index">04</span>
+          <div class="tl-body">
+            <p class="philosophy-tag">Today · Bengaluru</p>
+            <h3>Corporate office</h3>
+            <p>Operating from Koramangala, Bengaluru, and training the next generation of STEM-robotics trainers.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="about-alliances">
+        <article class="alliance-card reveal">
+          <p class="provide-eyebrow">Business partners of SCCIP, Japan</p>
+          <ul>
+            <li>LEGO A/S</li>
+            <li>LEGO Education (Denmark)</li>
+            <li>LEGO Japan</li>
+            <li>JS Robotics (Japan)</li>
+            <li>Playful Invention Company (Canada)</li>
+            <li>Robokor (Korea)</li>
+            <li>Robomation (Korea)</li>
+          </ul>
+        </article>
+        <article class="alliance-card reveal">
+          <p class="provide-eyebrow">Research partners of SCCIP, Japan</p>
+          <ul>
+            <li>MIT Media Lab (USA)</li>
+            <li>Tufts University CEEO (USA)</li>
+            <li>Saitama University (Japan)</li>
+          </ul>
+        </article>
+      </div>
+
+      <figure class="fuller-quote reveal">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>
+          <p>Children are born true scientists. They spontaneously experiment and experience and reexperience again. They select, combine, and test, seeking to find order in their experiences.</p>
+          <cite>R. Buckminster Fuller</cite>
+        </blockquote>
+      </figure>
+    </section>
+
+    <section id="contact" class="section-pad section-alt">
+      <div class="partner-marquee reveal" role="region" aria-label="Business partner logos">
+        <div class="partner-marquee-track">
+          <img src="assets/images/partner-js.png" alt="JS Robotics" />
+          <img src="assets/images/partner-robokor.png" alt="robokor" />
+          <img src="assets/images/partner-pic.png" alt="PIC Cricket" />
+          <img src="assets/images/partner-lifelong.png" alt="Lifelong Kindergarten" />
+          <img src="assets/images/partner-merc.png" alt="MERC" />
+          <img src="assets/images/partner-js.png" alt="" aria-hidden="true" />
+          <img src="assets/images/partner-robokor.png" alt="" aria-hidden="true" />
+          <img src="assets/images/partner-pic.png" alt="" aria-hidden="true" />
+          <img src="assets/images/partner-lifelong.png" alt="" aria-hidden="true" />
+          <img src="assets/images/partner-merc.png" alt="" aria-hidden="true" />
+        </div>
+      </div>
+      <div class="section-head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's Build the Future Together</h2>
+        <p class="section-lead">
+          Bring the power of robotics and STEM education to your institution. Connect with our team to explore partnership opportunities.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info glass-panel reveal">
+          <img src="assets/images/logo.jpg" alt="WONDER STEM logo" class="contact-logo" width="220" height="50" />
+          <h3>LSCL Robotics Pvt. Ltd.</h3>
+          <p class="tagline-row">LEARN • INNOVATE • EXCEL</p>
+          <ul class="contact-list">
+            <li>
+              <strong>Corporate office</strong>
+              <span>
+                LSCL Robotics Pvt. Ltd.<br />
+                #644, 2nd Floor, 11th Main, 4th Block,<br />
+                Koramangala, Bangalore – 560034
+              </span>
+            </li>
+            <li>
+              <strong>Phone</strong>
+              <span><a href="tel:08041602211">080-41602211</a></span>
+            </li>
+            <li>
+              <strong>Email &amp; web</strong>
+              <span>
+                <a href="mailto:contact@lsclrobotics.com">contact@lsclrobotics.com</a><br />
+                <a href="https://www.lsclrobotics.com" rel="noopener noreferrer">www.lsclrobotics.com</a>
+              </span>
+            </li>
+            <li>
+              <strong>Social media</strong>
+              <div class="social-row">
+                <a class="social-btn" href="#" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></svg>
+                </a>
+                <a class="social-btn" href="https://www.linkedin.com/company/lscl-robotics" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 9H4v11h2.6V9Zm-1.3-5.1A1.55 1.55 0 1 0 6.85 5.45 1.55 1.55 0 0 0 5.3 3.9ZM20 20h-2.55v-5.85c0-1.5-.54-2.52-1.88-2.52-1.03 0-1.64.7-1.91 1.37-.1.24-.12.58-.12.92V20H11V9h2.45v1.5c.41-.64 1.15-1.55 2.8-1.55 2.04 0 3.75 1.34 3.75 4.22V20Z"/></svg>
+                </a>
+                <a class="social-btn" href="#" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 8.4V6.7c0-.7.4-1.1 1.1-1.1h1.7V3h-2.4C12.1 3 10.8 4.6 10.8 7v1.4H8.8v3.1h2v9.5h3.4v-9.5h2.5l.5-3.1h-3Z"/></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form id="enquiry-form" class="enquiry-form glass-panel reveal" novalidate>
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required />
+            <p class="field-error" data-error-for="fullName"></p>
+          </div>
+          <div class="field">
+            <label for="institution">School / Institution Name</label>
+            <input id="institution" name="institution" type="text" required />
+            <p class="field-error" data-error-for="institution"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+              <p class="field-error" data-error-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+              <p class="field-error" data-error-for="phone"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" required />
+            <p class="field-error" data-error-for="city"></p>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <p class="field-error" data-error-for="message"></p>
+          </div>
+          <button type="submit" class="btn-primary w-full">Submit Enquiry</button>
+          <p id="form-status" class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/images/logo.jpg" alt="WONDER STEM logo" class="footer-logo" width="220" height="50" />
+        <p class="footer-brand">LSCL Robotics Pvt. Ltd.</p>
+        <p class="footer-desc">Hands-on robotics, STEM and AI education for schools — helping students learn, innovate and excel.</p>
+        <p class="tagline-row">LEARN • INNOVATE • EXCEL</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#solution">Our Solution</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#schools">Client Schools</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-links">
+          <li>#644, 2nd Floor, 11th Main, 4th Block, Koramangala, Bangalore – 560034</li>
+          <li><a href="mailto:contact@lsclrobotics.com">contact@lsclrobotics.com</a></li>
+          <li><a href="tel:08041602211">080-41602211</a></li>
+          <li><a href="https://www.lsclrobotics.com" rel="noopener noreferrer">www.lsclrobotics.com</a></li>
+        </ul>
+        <div class="social-row">
+          <a class="social-btn" href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.linkedin.com/company/lscl-robotics" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 9H4v11h2.6V9Zm-1.3-5.1A1.55 1.55 0 1 0 6.85 5.45 1.55 1.55 0 0 0 5.3 3.9ZM20 20h-2.55v-5.85c0-1.5-.54-2.52-1.88-2.52-1.03 0-1.64.7-1.91 1.37-.1.24-.12.58-.12.92V20H11V9h2.45v1.5c.41-.64 1.15-1.55 2.8-1.55 2.04 0 3.75 1.34 3.75 4.22V20Z"/></svg>
+          </a>
+          <a class="social-btn" href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 8.4V6.7c0-.7.4-1.1 1.1-1.1h1.7V3h-2.4C12.1 3 10.8 4.6 10.8 7v1.4H8.8v3.1h2v9.5h3.4v-9.5h2.5l.5-3.1h-3Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> LSCL Robotics Pvt. Ltd. WONDER STEM®. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <dialog id="enquiry-popup" class="enquiry-popup" aria-labelledby="enquiry-popup-title">
+    <div class="enquiry-popup-card">
+      <button type="button" class="modal-close" data-close-enquiry aria-label="Close enquiry form">&times;</button>
+      <div class="enquiry-popup-grid">
+        <figure class="enquiry-popup-media">
+          <img src="assets/images/gallery/students-building.jpg" alt="Students collaborating to assemble a classroom robot" />
+          <div class="enquiry-popup-media-copy">
+            <img src="assets/images/logo.jpg" alt="WONDER STEM logo" width="200" height="46" />
+            <p>Hands-on robotics, STEM and AI education for schools.</p>
+            <p class="tagline-row">LEARN • INNOVATE • EXCEL</p>
+          </div>
+        </figure>
+        <div class="enquiry-popup-form-wrap">
+          <p class="eyebrow">Enquire now</p>
+          <h2 id="enquiry-popup-title">Let's bring this programme to your school</h2>
+          <form id="popup-enquiry-form" class="enquiry-form enquiry-popup-form" novalidate>
+            <div class="enquiry-popup-fields">
+              <div class="field">
+                <label for="popup-fullName">Full Name</label>
+                <input id="popup-fullName" name="fullName" type="text" autocomplete="name" required />
+                <p class="field-error" data-error-for="fullName"></p>
+              </div>
+              <div class="field">
+                <label for="popup-institution">School / Institution Name</label>
+                <input id="popup-institution" name="institution" type="text" required />
+                <p class="field-error" data-error-for="institution"></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="popup-email">Email Address</label>
+                  <input id="popup-email" name="email" type="email" autocomplete="email" required />
+                  <p class="field-error" data-error-for="email"></p>
+                </div>
+                <div class="field">
+                  <label for="popup-phone">Phone Number</label>
+                  <input id="popup-phone" name="phone" type="tel" autocomplete="tel" required />
+                  <p class="field-error" data-error-for="phone"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="popup-city">City</label>
+                <input id="popup-city" name="city" type="text" autocomplete="address-level2" required />
+                <p class="field-error" data-error-for="city"></p>
+              </div>
+              <div class="field">
+                <label for="popup-message">Message</label>
+                <textarea id="popup-message" name="message" rows="2" required></textarea>
+                <p class="field-error" data-error-for="message"></p>
+              </div>
+            </div>
+            <div class="enquiry-popup-actions">
+              <button type="submit" class="enquiry-popup-submit">Submit Enquiry</button>
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="video-modal" class="app-modal" aria-labelledby="video-modal-title">
+    <div class="modal-card modal-video-card">
+      <button type="button" class="modal-close" data-close-video aria-label="Close">&times;</button>
+      <h2 id="video-modal-title">From an Idea to a Robot</h2>
+      <div class="program-video-shell modal-video-shell">
+        <video
+          id="hero-video"
+          playsinline
+          preload="none"
+          controlslist="nodownload"
+          poster="assets/images/How%20Robotics%20Works_.png"
+        >
+          <source src="assets/Videos/FROM%20AN%20IDEA%20TO%20A%20ROBOT!.mp4" type="video/mp4" />
+        </video>
+        <button type="button" class="program-video-play" data-play-video="hero-video" aria-label="Play From an Idea to a Robot">
+          <img class="program-video-thumb" src="assets/images/How%20Robotics%20Works_.png" alt="" />
+          <span class="program-play-ring" aria-hidden="true">
+            <span class="program-play-tri"></span>
+          </span>
+          <span class="program-video-caption">Play video</span>
+        </button>
+      </div>
+      <button type="button" class="btn-primary" data-close-video>Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Image gallery">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close gallery">&times;</button>
+    <button type="button" class="lightbox-nav prev" data-lightbox-prev aria-label="Previous image">‹</button>
+    <figure>
+      <img id="lightbox-image" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav next" data-lightbox-next aria-label="Next image">›</button>
+  </dialog>
+
+  <div class="ws-chat" id="ws-chat">
+    <div class="ws-chat-stage">
+      <div class="ws-chat-lift" id="ws-chat-lift">
+        <div class="ws-chat-panel" id="ws-chat-panel" hidden>
+          <div class="ws-chat-head">
+            <img src="assets/images/logo.jpg" alt="WONDER STEM" width="120" height="28" />
+            <div>
+              <p class="ws-chat-title">WONDER AI</p>
+              <p class="ws-chat-status">Virtual assistant · LSCL Robotics</p>
+            </div>
+            <div class="ws-chat-head-tools">
+              <button type="button" class="ws-chat-tool" data-chat-clear aria-label="Clear chat">Clear</button>
+              <button type="button" class="ws-chat-close" data-chat-close aria-label="Close chat">&times;</button>
+            </div>
+          </div>
+          <div class="ws-chat-log" id="ws-chat-log" role="log" aria-live="polite"></div>
+          <form class="ws-chat-form" id="ws-chat-form" hidden novalidate>
+            <p class="ws-chat-form-title">Enquiry</p>
+            <label>
+              <span>Full Name</span>
+              <input name="fullName" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>School / Organisation Name</span>
+              <input name="organisation" type="text" autocomplete="organization" required />
+            </label>
+            <label>
+              <span>Mobile Number</span>
+              <input name="mobile" type="tel" autocomplete="tel" required />
+            </label>
+            <label>
+              <span>Email Address</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span>City</span>
+              <input name="city" type="text" autocomplete="address-level2" required />
+            </label>
+            <label>
+              <span>Interested In</span>
+              <select name="interest" required>
+                <option value="">Select an option</option>
+                <option>Robotics Programme</option>
+                <option>STEM Education</option>
+                <option>AI &amp; Coding</option>
+                <option>Robotics Lab Setup</option>
+                <option>School Partnership</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="3" required></textarea>
+            </label>
+            <p class="ws-chat-form-error" id="ws-chat-form-error" hidden></p>
+            <button type="submit" class="ws-chat-form-submit">Submit Enquiry</button>
+          </form>
+          <div class="ws-chat-actions" id="ws-chat-actions"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="ws-chat-launch" id="ws-chat-launch" aria-expanded="false" aria-controls="ws-chat-panel" aria-label="Open WONDER AI">
+      <span class="ws-chat-launch-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 6.8A2.8 2.8 0 0 1 7.8 4h8.4A2.8 2.8 0 0 1 19 6.8v6.4A2.8 2.8 0 0 1 16.2 16H10l-3.6 3.2V16H7.8A2.8 2.8 0 0 1 5 13.2V6.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8.5 9.2h7M8.5 12.2h4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="ws-chat-launch-close" aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <script src="js/network-background.js?v=3"></script>
+  <script src="js/smoothscroll.js"></script>
+  <script src="js/script.js?v=43"></script>
+  <script src="js/chatbot.js?v=9"></script>
+</body>
+</html>
