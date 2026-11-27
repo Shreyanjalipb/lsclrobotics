@@ -1,6 +1,191 @@
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const finishIntro = () => {
+    document.documentElement.classList.remove("is-loading");
+    const loader = document.getElementById("site-loader");
+    if (loader) loader.style.display = "none";
+    try {
+      sessionStorage.removeItem("ws-intro-shown");
+    } catch {
+      /* storage may be blocked */
+    }
+    window.dispatchEvent(new Event("ws-intro-complete"));
+  };
+
+  const flipTo = (el, target, duration) => {
+    if (!el || !target) return;
+    const start = el.getBoundingClientRect();
+    const dest = target.getBoundingClientRect();
+    el.style.position = "fixed";
+    el.style.zIndex = "12020";
+    el.style.left = `${dest.left}px`;
+    el.style.top = `${dest.top}px`;
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+    el.style.margin = "0";
+    el.style.width = `${dest.width}px`;
+    el.style.height = `${dest.height}px`;
+    el.style.transform = "none";
+    el.style.transformOrigin = "top left";
+    const end = el.getBoundingClientRect();
+    const dx = start.left - end.left;
+    const dy = start.top - end.top;
+    const sx = start.width / Math.max(end.width, 1);
+    const sy = start.height / Math.max(end.height, 1);
+    el.style.transition = "none";
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    el.offsetHeight;
+    el.style.transition = `transform ${duration}ms cubic-bezier(0.77, 0, 0.175, 1)`;
+    el.style.transform = "none";
+  };
+
+  const runIntro = () => {
+    const loader = document.getElementById("site-loader");
+    const flying = document.getElementById("loader-logo");
+    const robot = document.getElementById("loader-robot");
+    const logoFinal = document.querySelector(".logo-link");
+    const dollFinal = document.querySelector(".logo-doll");
+    const video = document.getElementById("intro-video");
+    const videoWrap = document.getElementById("loader-video-wrap");
+
+    if (!loader || !flying || !logoFinal) {
+      finishIntro();
+      return;
+    }
+
+    document.documentElement.classList.add("is-loading");
+    loader.style.display = "";
+
+    const revealHeader = () => {
+      logoFinal.style.opacity = "1";
+      if (dollFinal) dollFinal.style.opacity = "1";
+    };
+
+    const flyOut = () => {
+      loader.classList.add("is-fly");
+      flipTo(flying, logoFinal, 1450);
+      if (robot && dollFinal && !loader.classList.contains("is-video")) flipTo(robot, dollFinal, 1450);
+      window.setTimeout(() => {
+        loader.classList.add("is-exiting");
+        revealHeader();
+        window.setTimeout(finishIntro, 720);
+      }, 1480);
+    };
+
+    const setProgress = (value) => {
+      const bar = document.getElementById("loader-bar");
+      const pct = document.getElementById("loader-pct");
+      const arc = document.getElementById("loader-arc");
+      if (bar) bar.style.width = `${value}%`;
+      if (pct) pct.textContent = `${value}%`;
+      if (arc) arc.style.strokeDashoffset = String(628 * (1 - value / 100));
+    };
+
+    const cycleStatus = (duration) => {
+      const status = document.getElementById("loader-status");
+      if (!status) return;
+      const lines = [
+        "Initializing STEM lab",
+        "Loading robotic kits",
+        "Calibrating sensors",
+        "Ready to learn"
+      ];
+      let i = 0;
+      status.textContent = lines[0];
+      const step = Math.max(420, duration / lines.length);
+      const timer = window.setInterval(() => {
+        i += 1;
+        if (i >= lines.length) {
+          window.clearInterval(timer);
+          status.textContent = lines[lines.length - 1];
+          return;
+        }
+        status.textContent = lines[i];
+      }, step);
+    };
+
+    const fillMeter = (duration = 2200) => {
+      const began = performance.now();
+      cycleStatus(duration);
+      const tick = (now) => {
+        const t = Math.min(1, (now - began) / duration);
+        setProgress(Math.round(t * 100));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const startRobotIntro = () => {
+      if (videoWrap) videoWrap.hidden = true;
+      loader.classList.remove("is-video");
+      loader.classList.add("is-drop");
+
+      window.setTimeout(() => {
+        loader.classList.add("is-show");
+        fillMeter(2200);
+      }, 900);
+
+      window.setTimeout(() => {
+        loader.classList.add("is-wave");
+      }, 2800);
+
+      window.setTimeout(flyOut, 3400);
+    };
+
+    const startVideoIntro = () => {
+      if (!video || !videoWrap) {
+        startRobotIntro();
+        return;
+      }
+      videoWrap.hidden = false;
+      loader.classList.add("is-video", "is-show");
+      video.muted = true;
+      video.currentTime = 0;
+      let closed = false;
+      const closeVideo = () => {
+        if (closed) return;
+        closed = true;
+        setProgress(100);
+        const status = document.getElementById("loader-status");
+        if (status) status.textContent = "Ready to learn";
+        flyOut();
+      };
+      const play = video.play();
+      if (play && typeof play.catch === "function") {
+        play.catch(() => startRobotIntro());
+      }
+      video.addEventListener("ended", closeVideo, { once: true });
+      video.addEventListener("loadedmetadata", () => {
+        const ms = Math.min(Math.max((video.duration || 6) * 1000, 1600), 18000);
+        fillMeter(ms);
+        window.setTimeout(closeVideo, ms + 280);
+      }, { once: true });
+    };
+
+    if (prefersReduced) {
+      loader.classList.add("is-show");
+      window.setTimeout(() => {
+        revealHeader();
+        finishIntro();
+      }, 700);
+      return;
+    }
+
+    fetch("assets/video/intro.mp4?v=2", { method: "HEAD" })
+      .then((res) => {
+        if (res.ok) startVideoIntro();
+        else startRobotIntro();
+      })
+      .catch(startRobotIntro);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runIntro, { once: true });
+  } else {
+    runIntro();
+  }
+
   if (typeof SmoothScroll === "function") {
     if (prefersReduced && SmoothScroll.destroy) {
       SmoothScroll.destroy();
@@ -24,7 +209,7 @@
   const menuToggle = document.getElementById("menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   const navLinks = document.querySelectorAll("[data-nav]");
-  const sections = ["home", "solution", "programs", "schools", "gallery", "about", "contact"]
+  const sections = ["home", "solution", "benefits", "competitions", "implement", "gallery", "about", "howto", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -140,6 +325,17 @@
   }
 
   if (!prefersReduced && "IntersectionObserver" in window) {
+    const staggerRoots = document.querySelectorAll(
+      ".philosophy-grid, .gallery-grid, .provide-grid, .about-timeline, .contact-grid, .competition-grid, .benefits-scores, .howto-steps, .contact-people"
+    );
+    staggerRoots.forEach((root) => {
+      [...root.children]
+        .filter((el) => el.classList.contains("reveal"))
+        .forEach((el, index) => {
+          el.style.setProperty("--reveal-delay", `${index * 0.12}s`);
+        });
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -149,7 +345,7 @@
           }
         });
       },
-      { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.14, rootMargin: "0px 0px -48px 0px" }
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
   } else {
@@ -211,7 +407,6 @@
   }
 
   const videoModal = document.getElementById("video-modal");
-  const programVideo = document.getElementById("program-video");
   const heroVideo = document.getElementById("hero-video");
 
   const syncVideoOverlay = (video) => {
@@ -233,15 +428,9 @@
     const video = document.getElementById(btn.getAttribute("data-play-video"));
     if (!video) return;
     btn.addEventListener("click", () => {
-      if (video === programVideo) pauseVideo(heroVideo);
-      if (video === heroVideo) pauseVideo(programVideo);
       video.play();
     });
-    video.addEventListener("play", () => {
-      if (video === programVideo) pauseVideo(heroVideo);
-      if (video === heroVideo) pauseVideo(programVideo);
-      syncVideoOverlay(video);
-    });
+    video.addEventListener("play", () => syncVideoOverlay(video));
     video.addEventListener("pause", () => syncVideoOverlay(video));
     video.addEventListener("ended", () => {
       video.currentTime = 0;
@@ -249,18 +438,10 @@
     });
   });
 
-  if (programVideo && "IntersectionObserver" in window) {
-    const videoWatch = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) pauseVideo(programVideo);
-      });
-    }, { threshold: 0.2 });
-    videoWatch.observe(programVideo);
-  }
-
   document.getElementById("watch-video-btn").addEventListener("click", () => {
-    pauseVideo(programVideo);
     videoModal.showModal();
+    const play = heroVideo.play();
+    if (play && typeof play.catch === "function") play.catch(() => syncVideoOverlay(heroVideo));
   });
   videoModal.querySelectorAll("[data-close-video]").forEach((btn) => {
     btn.addEventListener("click", () => videoModal.close());
@@ -376,15 +557,28 @@
       if (event.target === enquiryPopup) closeEnquiryPopup();
     });
 
-    try {
-      sessionStorage.removeItem("ws-enquiry-popup");
-    } catch {
-      /* storage may be blocked */
-    }
-
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400;
     window.setTimeout(() => {
-      if (!enquiryPopup.open) enquiryPopup.showModal();
-    }, delay);
+      if (enquiryPopup.open) return;
+      try {
+        if (sessionStorage.getItem("ws-enquiry-auto")) return;
+      } catch {
+        /* storage may be blocked */
+      }
+      enquiryPopup.showModal();
+      try {
+        sessionStorage.setItem("ws-enquiry-auto", "1");
+      } catch {
+        /* storage may be blocked */
+      }
+    }, 3 * 60 * 1000);
+
+    enquiryPopup.addEventListener("close", () => {
+      try {
+        sessionStorage.setItem("ws-enquiry-auto", "1");
+      } catch {
+        /* storage may be blocked */
+      }
+    });
   }
+
 })();

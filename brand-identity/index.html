@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WONDER STEM® — Brand identity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100vh; background: #05070f; color: #fff; font-family: Outfit, sans-serif; }
+    .wrap { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    a {
+      text-decoration: none; color: inherit; min-height: 100vh; padding: 8vw 6vw;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; overflow: hidden;
+    }
+    a .bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      transform: scale(1.06); transition: transform 1.1s ease;
+    }
+    .a .bg { background-image: url("01-charter/gallery/robotics-lab.jpg"); }
+    .b .bg { background-image: url("02-behance/hero-robot-hand.jpg"); }
+    a::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(5,7,15,.15), rgba(5,7,15,.9));
+      transition: background .4s ease;
+    }
+    a:hover .bg { transform: scale(1.14); }
+    a:hover::after { background: linear-gradient(180deg, rgba(5,7,15,.05), rgba(5,7,15,.82)); }
+    a > *:not(.bg) { position: relative; z-index: 1; }
+    .a { border-right: 1px solid rgba(255,101,0,.35); }
+    .tag { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: #ff6500; margin-bottom: 12px; }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(28px, 3.5vw, 52px); margin-bottom: 12px; }
+    p { color: #c5ccd6; max-width: 28em; line-height: 1.5; }
+    .go {
+      margin-top: 22px; color: #00bfff; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .3s ease, color .3s ease;
+    }
+    a:hover .go { transform: translateX(8px); color: #fff; }
+    @media (max-width: 800px) {
+      .wrap { grid-template-columns: 1fr; }
+      .a { min-height: 50vh; border-right: 0; border-bottom: 1px solid rgba(255,101,0,.35); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="a" href="01-charter/wonder-stem-brand-charter.html">
+      <span class="bg"></span>
+      <p class="tag">Version A · Animated</p>
+      <h1>Brand charter</h1>
+      <p>Scroll down. The slides move sideways. Words animate in as each board arrives.</p>
+      <span class="go">Open presentation →</span>
+    </a>
+    <a class="b" href="02-behance/wonder-stem-behance.html">
+      <span class="bg"></span>
+      <p class="tag">Version B · Animated</p>
+      <h1>Behance case study</h1>
+      <p>Scroll down. Photos drift, titles animate word by word, boards slide left.</p>
+      <span class="go">Open case study →</span>
+    </a>
+  </div>
+</body>
+</html>

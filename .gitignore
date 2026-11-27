@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+*.zip
+*.log
+.cursor/
+tools/node_modules/
+tools/package-lock.json
+assets/images/_preview-*

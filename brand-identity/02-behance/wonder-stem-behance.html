@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WONDER STEM® — Behance Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #05070f;
+      --orange: #ff6500;
+      --cyan: #00bfff;
+      --cream: #f3ece3;
+      --sand: #e7dccf;
+      --glow: #ff8a24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #000; font-family: Outfit, sans-serif; color: #111; }
+    img { display: block; max-width: 100%; }
+    @page { size: 220mm 220mm; margin: 0; }
+    .b {
+      width: 100vw;
+      height: 100vw;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .w { display: inline-block; }
+    .t { font-family: "Space Grotesk", sans-serif; }
+    .lock { background: #fff; display: inline-flex; transition: transform .35s ease, box-shadow .35s ease; }
+    .lock img { height: clamp(28px, 4.2vw, 72px); width: auto; }
+    .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ui-prog, .ui-nav { display: none; }
+    .grain {
+      pointer-events: none; position: absolute; inset: 0; z-index: 4; opacity: .09; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+    }
+    .marquee {
+      position: absolute; left: 0; right: 0; white-space: nowrap; overflow: hidden;
+      font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; font-size: clamp(28px, 6vw, 92px); line-height: 1;
+    }
+    .marquee span { display: inline-block; padding-left: 100%; animation: mq 22s linear infinite; }
+    @keyframes mq { to { transform: translateX(-50%); } }
+    p { font-size: clamp(13px, 1.35vw, 22px); line-height: 1.6; color: #6a635b; }
+    @media print {
+      html, body { background: #fff; }
+      .pin, .stage, .h-track { display: contents; }
+      .b { width: 220mm; height: 220mm; }
+      .marquee span { animation: none; padding-left: 0; }
+      .ui-prog, .ui-nav { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; }
+    }
+    @media screen {
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+      .pin, .stage { height: 100vh; overflow: hidden; }
+      .h-track {
+        display: flex; height: 100vh; will-change: transform;
+        transition: transform .9s cubic-bezier(.77, 0, .175, 1);
+      }
+      .b { flex: 0 0 100vw; width: 100vw; height: 100vh; }
+      .lock:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(255,101,0,.3); }
+      .full, .para {
+        will-change: transform;
+        transform: translate3d(calc(var(--par, 0) * -14%), 0, 0) scale(1.16);
+      }
+      .shift { transform: translate3d(calc(var(--par, 0) * 8%), 0, 0); }
+      html.js .b:not(.is-in) .lock,
+      html.js .b:not(.is-in) p {
+        opacity: 0; transform: translateY(28px);
+      }
+      .b.is-in .lock, .b.is-in p {
+        opacity: 1; transform: none;
+        transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+      }
+      html.js .b:not(.is-in) .w {
+        opacity: 0; filter: blur(8px);
+        transform: translateY(1.15em) rotate(6deg);
+      }
+      .b.is-in .w {
+        opacity: 1; filter: none; transform: none;
+        transition: opacity .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+        transition-delay: calc(var(--i) * 45ms);
+      }
+      .ui-prog {
+        display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+        height: 3px; background: rgba(255,255,255,.12);
+      }
+      .ui-prog span {
+        display: block; height: 100%; width: 0; background: #ff6500;
+        box-shadow: 0 0 12px #ff6500;
+      }
+      .ui-nav {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+        align-items: center; justify-content: space-between;
+        padding: 16px 22px 18px;
+        background: linear-gradient(180deg, transparent, rgba(5,7,15,.72));
+        font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #fff;
+      }
+      .ui-nav a { color: #ff8a24; text-decoration: none; }
+      .ui-nav a:hover { color: #fff; }
+      .hint { opacity: .55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="pin" id="pin"><div class="stage"><div class="h-track" id="track">
+
+<section class="b">
+  <img class="full para" src="gallery/robotics-lab.jpg" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.1),rgba(5,7,15,.72));"></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:6vw;top:6vw;z-index:3;" class="lock"><img src="logo.jpg" alt="WONDER STEM" /></div>
+  <div class="shift" style="position:absolute;left:6vw;bottom:8vw;right:6vw;z-index:3;">
+    <p class="t" style="color:#ff6500;letter-spacing:.32em;font-size:clamp(10px,1.1vw,16px);text-transform:uppercase;margin-bottom:14px;">Circuit Forge · Brand identity</p>
+    <p class="t" style="color:#fff;font-size:clamp(36px,7.2vw,120px);line-height:.9;font-weight:700;">Robotics<br />as the tool.</p>
+  </div>
+</section>
+
+<section class="b" style="background:var(--cream);padding:8vw 7vw;">
+  <div class="lock" style="margin-bottom:6vw;"><img src="logo.jpg" alt="" /></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;max-width:90%;">
+    <p>WONDER STEM® is the education face of LSCL Robotics Pvt. Ltd. Labs sit inside schools — kits, trainers and a K–10 curriculum — not in malls, not as weekend clubs.</p>
+    <p>Ink, signal orange, electric cyan. A brand for principals, not playgrounds. Japanese method. Indian campus. Koramangala, Bengaluru.</p>
+  </div>
+  <p style="position:absolute;left:7vw;bottom:6vw;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(10px,1vw,14px);color:#9a9186;">LSCL Robotics Pvt. Ltd. · 2026</p>
+</section>
+
+<section class="b" style="background:var(--orange);display:flex;align-items:center;justify-content:center;">
+  <div class="marquee" style="top:8%;color:#1a0c04;opacity:.22;"><span>LEARN · INNOVATE · EXCEL · LEARN · INNOVATE · EXCEL · </span></div>
+  <div class="marquee" style="bottom:8%;color:#1a0c04;opacity:.22;"><span>WONDER STEM · LSCL ROBOTICS · WONDER STEM · LSCL ROBOTICS · </span></div>
+  <div style="text-align:center;z-index:2;">
+    <div class="lock" style="padding:1.6vw 1.8vw;"><img src="logo.jpg" alt="" style="height:clamp(48px,7vw,110px);" /></div>
+  </div>
+</section>
+
+<section class="b" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;grid-template-rows:1fr;">
+  <div style="background:#ff6500;padding:5vw;display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(28px,4vw,64px);color:#1a0c04;font-weight:700;">Signal<br />Orange</p>
+    <p style="color:#1a0c04;margin-top:12px;">#FF6500</p>
+  </div>
+  <div style="background:#00bfff;padding:5vw;display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(20px,2.4vw,36px);color:#041018;font-weight:700;">Cyan</p>
+    <p style="color:#041018;margin-top:8px;">#00BFFF</p>
+  </div>
+  <div style="background:#05070f;padding:5vw;display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(20px,2.4vw,36px);color:#fff;font-weight:700;">Ink</p>
+    <p style="color:#b8bec8;margin-top:8px;">#05070F</p>
+  </div>
+  <div style="background:#f3ece3;padding:5vw;display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(20px,2.4vw,36px);color:#111;font-weight:700;">Cream</p>
+    <p style="margin-top:8px;">#F3ECE3</p>
+  </div>
+</section>
+
+<section class="b" style="background:var(--ink);display:flex;align-items:center;justify-content:center;">
+  <div class="grain"></div>
+  <div style="text-align:center;z-index:2;">
+    <p class="t" style="color:#ff6500;letter-spacing:.42em;font-size:clamp(11px,1.2vw,18px);text-transform:uppercase;margin-bottom:24px;">Circuit Forge</p>
+    <div class="lock" style="padding:2vw 2.2vw;"><img src="logo.jpg" alt="" style="height:clamp(52px,8vw,128px);" /></div>
+  </div>
+</section>
+
+<section class="b" style="background:#1a140e;overflow:hidden;">
+  <p class="t" style="position:absolute;left:6vw;top:6vw;color:#e8dcc8;letter-spacing:.28em;font-size:clamp(11px,1.1vw,16px);text-transform:uppercase;z-index:2;">Typeface</p>
+  <p class="t" style="position:absolute;right:-4vw;bottom:-8vw;font-size:clamp(140px,42vw,620px);line-height:.75;color:#f3ece3;letter-spacing:-.08em;">Aa</p>
+  <div style="position:absolute;left:6vw;bottom:7vw;z-index:2;">
+    <p class="t" style="color:#fff;font-size:clamp(22px,3vw,44px);">Space Grotesk</p>
+    <p style="color:#c4b8a4;margin-top:6px;">Outfit — body &nbsp;·&nbsp; Orbitron — stats only</p>
+  </div>
+</section>
+
+<section class="b">
+  <img class="full kb" src="hero-neural-brain.jpg" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,15,.65),transparent 55%);"></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:6vw;top:50%;transform:translateY(-50%);z-index:3;max-width:46vw;">
+    <div class="lock" style="margin-bottom:22px;"><img src="logo.jpg" alt="" /></div>
+    <p class="t" style="color:#fff;font-size:clamp(28px,4.5vw,72px);line-height:.95;">STEM as<br /><span style="color:#ff6500;">the outcome.</span></p>
+  </div>
+</section>
+
+<section class="b" style="background:var(--ink);">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,191,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,101,0,.16) 1px,transparent 1px);background-size:4.5vw 4.5vw;"></div>
+  <div style="position:absolute;left:6vw;top:6vw;z-index:2;max-width:42vw;">
+    <p class="t" style="color:#fff;letter-spacing:.36em;font-size:clamp(14px,2vw,28px);">CIRCUIT</p>
+    <p style="color:#9aa6b6;margin-top:16px;">The grid is the texture. Cyan horizontal. Orange vertical. Never rainbow. Never noise.</p>
+  </div>
+  <div style="position:absolute;right:8vw;bottom:8vw;width:32vw;height:32vw;border:1.2vw solid #ff6500;border-radius:50%;"></div>
+  <div style="position:absolute;right:14vw;bottom:14vw;width:20vw;height:20vw;border:1.2vw solid #00bfff;border-radius:50%;opacity:.75;"></div>
+</section>
+
+<section class="b">
+  <img class="full" src="gallery/robotics-kits.jpg" alt="" />
+  <div class="marquee" style="bottom:6vw;color:#fff;mix-blend-mode:difference;"><span>BUILD IT · THEN IT MOVES · BUILD IT · THEN IT MOVES · </span></div>
+</section>
+
+<section class="b" style="background:var(--cyan);display:flex;align-items:center;justify-content:center;">
+  <div style="text-align:center;">
+    <div class="lock" style="padding:1.8vw 2vw;"><img src="logo.jpg" alt="" style="height:clamp(48px,7vw,110px);" /></div>
+    <p class="t" style="margin-top:18px;color:#041018;letter-spacing:.3em;font-size:clamp(11px,1.1vw,16px);text-transform:uppercase;">Electric cyan</p>
+  </div>
+</section>
+
+<section class="b" style="background:var(--sand);">
+  <div style="position:absolute;left:8vw;top:14vw;width:38vw;height:24vw;background:#05070f;padding:4vw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.2);transform:rotate(-7deg);z-index:2;">
+    <div class="lock"><img src="logo.jpg" alt="" /></div>
+    <p style="color:#c5ccd6;font-size:clamp(11px,1.1vw,16px);line-height:1.5;">LSCL Robotics Pvt. Ltd.<br />Koramangala, Bengaluru 560034<br />080-41602211</p>
+  </div>
+  <div style="position:absolute;left:14vw;bottom:10vw;width:38vw;height:24vw;background:#ff6500;padding:4vw;display:flex;align-items:flex-end;box-shadow:0 24px 50px rgba(0,0,0,.14);transform:rotate(5deg);">
+    <span class="t" style="font-size:clamp(12px,1.3vw,20px);letter-spacing:.2em;text-transform:uppercase;color:#1a0c04;">Learn · Innovate · Excel</span>
+  </div>
+  <div style="position:absolute;right:6vw;top:8vw;width:36vw;height:78%;background:#fff;padding:4vw 3.5vw;box-shadow:0 28px 60px rgba(0,0,0,.14);">
+    <div class="lock"><img src="logo.jpg" alt="" /></div>
+    <div style="width:2.4vw;height:5px;background:#ff6500;margin:14px 0 18px;"></div>
+    <p style="font-size:clamp(11px,1vw,15px);">18 November 2026</p>
+    <p class="t" style="font-size:clamp(16px,1.8vw,28px);color:#111;margin:12px 0 10px;">On-campus STEM lab</p>
+    <p style="font-size:clamp(12px,1.15vw,17px);line-height:1.55;">Dear Principal, we install a dedicated robotics lab inside your timetable. Kits and trainers from us. Period and room from you.</p>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:1.6vw;background:#ff6500;"></div>
+  </div>
+</section>
+
+<section class="b" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;">
+  <img src="gallery/students-building.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+  <img src="gallery/workshop.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+  <img src="gallery/coding-class.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+  <div style="background:var(--cream);display:flex;align-items:center;justify-content:center;padding:6vw;">
+    <div style="width:100%;background:#fff;padding:1.6vw;box-shadow:0 16px 36px rgba(0,0,0,.1);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div class="lock"><img src="logo.jpg" alt="" style="height:22px;" /></div>
+        <span style="font-size:clamp(10px,1vw,14px);color:#888;">wonderstem</span>
+      </div>
+      <img src="gallery/robotics-kits.jpg" alt="" style="width:100%;height:22vw;object-fit:cover;" />
+      <p class="t" style="font-size:clamp(13px,1.3vw,20px);color:#111;margin-top:12px;">Build it. Then it moves.</p>
+    </div>
+  </div>
+</section>
+
+<section class="b" style="background:#070d16;">
+  <span style="position:absolute;left:10%;bottom:6%;width:50%;height:28%;border-radius:50%;background:radial-gradient(circle,rgba(80,190,255,.45),rgba(255,101,0,.16) 42%,transparent 72%);filter:blur(18px);"></span>
+  <img src="solution-arm.png" alt="" style="position:absolute;right:-8vw;bottom:-10vw;width:62vw;filter:drop-shadow(0 28px 36px rgba(0,150,255,.28));" />
+  <div style="position:absolute;left:6vw;top:8vw;max-width:40vw;z-index:2;">
+    <p class="t" style="color:#fff;font-size:clamp(32px,5.5vw,88px);line-height:.95;">The bench<br />is the brand.</p>
+    <p style="color:#b8c2d0;margin-top:16px;">Kits. Arms. Classrooms. Not stock laptop kids.</p>
+  </div>
+</section>
+
+<section class="b" style="background:#0c1410;display:flex;align-items:center;justify-content:center;">
+  <div class="lock" style="padding:2.4vw 2.6vw;"><img src="logo.jpg" alt="" style="height:clamp(56px,9vw,140px);" /></div>
+</section>
+
+<section class="b" style="background:#0c1410;display:flex;align-items:center;justify-content:center;">
+  <div style="width:38vw;height:38vw;border:2px solid #ff6500;display:flex;align-items:center;justify-content:center;">
+    <span class="t" style="font-size:clamp(64px,14vw,200px);color:#ff6500;letter-spacing:.06em;">WS</span>
+  </div>
+</section>
+
+<section class="b" style="background:#e8ddd0;">
+  <img src="chat-robot.png" alt="" style="position:absolute;left:50%;top:46%;width:min(52vw,620px);transform:translate(-50%,-50%);filter:drop-shadow(0 28px 32px rgba(0,0,0,.22));" />
+  <p class="t" style="position:absolute;left:6vw;bottom:6vw;letter-spacing:.26em;text-transform:uppercase;color:#6a635b;">Marionette · never on the type</p>
+</section>
+
+<section class="b" style="background:#080808;">
+  <div style="position:absolute;left:5vw;right:5vw;top:8vw;bottom:8vw;background:#141414;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);">
+    <div style="height:3.2vw;min-height:28px;background:#2a2a2a;display:flex;align-items:center;padding:0 14px;gap:8px;">
+      <i style="width:10px;height:10px;border-radius:50%;background:#ff5f57;display:block;"></i>
+      <i style="width:10px;height:10px;border-radius:50%;background:#febc2e;display:block;"></i>
+      <i style="width:10px;height:10px;border-radius:50%;background:#28c840;display:block;"></i>
+    </div>
+    <div style="position:relative;height:calc(100% - 3.2vw);overflow:hidden;background:#05070f;">
+      <img src="banner-hero.jpg" alt="" style="position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;" />
+      <div style="position:absolute;left:2vw;top:2vw;" class="lock"><img src="logo.jpg" alt="" /></div>
+      <div style="position:absolute;left:2.2vw;top:18%;max-width:42%;">
+        <p class="t" style="color:#fff;font-size:clamp(18px,2.6vw,42px);">Robotics as the Tool.</p>
+        <p class="t" style="color:#ff6500;font-size:clamp(18px,2.6vw,42px);">STEM as the Outcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="b" style="background:var(--orange);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;">
+  <div style="padding:6vw;border-right:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(48px,10vw,140px);color:#1a0c04;font-weight:700;line-height:.9;">20+</p>
+    <p style="color:#1a0c04;margin-top:10px;">Years of experience</p>
+  </div>
+  <div style="padding:6vw;border-bottom:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(48px,10vw,140px);color:#1a0c04;font-weight:700;line-height:.9;">100+</p>
+    <p style="color:#1a0c04;margin-top:10px;">Robotics centres in Japan</p>
+  </div>
+  <div style="padding:6vw;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(48px,10vw,140px);color:#1a0c04;font-weight:700;line-height:.9;">30+</p>
+    <p style="color:#1a0c04;margin-top:10px;">Partner schools in India</p>
+  </div>
+  <div style="padding:6vw;display:flex;flex-direction:column;justify-content:flex-end;">
+    <p class="t" style="font-size:clamp(40px,8vw,110px);color:#1a0c04;font-weight:700;line-height:.9;">20,000+</p>
+    <p style="color:#1a0c04;margin-top:10px;">Students trained</p>
+  </div>
+</section>
+
+<section class="b" style="display:grid;grid-template-rows:1fr 1fr;">
+  <div style="background:var(--cream);padding:7vw;display:flex;flex-direction:column;justify-content:center;">
+    <p class="t" style="letter-spacing:.3em;text-transform:uppercase;color:var(--orange);font-size:clamp(11px,1.1vw,16px);">Do</p>
+    <p class="t" style="font-size:clamp(22px,3.6vw,56px);color:#111;margin-top:12px;line-height:1.15;">We set up the lab inside your timetable.</p>
+  </div>
+  <div style="background:var(--ink);padding:7vw;display:flex;flex-direction:column;justify-content:center;">
+    <p class="t" style="letter-spacing:.3em;text-transform:uppercase;color:var(--orange);font-size:clamp(11px,1.1vw,16px);">Don’t</p>
+    <p class="t" style="font-size:clamp(22px,3.6vw,56px);color:#fff;margin-top:12px;line-height:1.15;text-decoration:line-through;opacity:.4;">World’s best preschool robotics.</p>
+  </div>
+</section>
+
+<section class="b">
+  <img class="full" src="gallery/coding-class.jpg" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,7,15,.78));"></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:6vw;bottom:7vw;z-index:3;">
+    <div class="lock" style="margin-bottom:16px;"><img src="logo.jpg" alt="" /></div>
+    <p class="t" style="color:#fff;font-size:clamp(32px,5.5vw,88px);">WONDER STEM Lab</p>
+    <p style="color:#d5dbe4;margin-top:8px;">On-campus · K–10 · LSCL Robotics</p>
+  </div>
+</section>
+
+<section class="b">
+  <img class="full kb" src="hero-robot-hand.jpg" alt="" />
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,rgba(5,7,15,.88));"></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:6vw;right:6vw;bottom:7vw;z-index:3;">
+    <div class="lock" style="margin-bottom:16px;"><img src="logo.jpg" alt="" /></div>
+    <p class="t" style="color:#fff;font-size:clamp(32px,5.8vw,92px);line-height:.95;">Build it.<br /><span style="color:#ff6500;">Then it moves.</span></p>
+    <p style="color:#c5ccd6;margin-top:14px;">20+ years · 100+ Japan centres · 30+ Indian schools · 20,000+ students</p>
+    <p style="color:#9aa6b6;margin-top:6px;">contact@lsclrobotics.com · 080-41602211</p>
+  </div>
+</section>
+
+</div></div></div>
+<div class="ui-prog" aria-hidden="true"><span id="prog"></span></div>
+<nav class="ui-nav">
+  <a href="../index.html">All versions</a>
+  <span id="count">01 / 22</span>
+  <span class="hint">Scroll down → next slide</span>
+  <a href="../01-charter/wonder-stem-brand-charter.html">← Version A</a>
+</nav>
+<script>
+  document.documentElement.classList.add("js");
+  (function () {
+    var track = document.getElementById("track");
+    var boards = document.querySelectorAll(".b");
+    var bar = document.getElementById("prog");
+    var count = document.getElementById("count");
+    var total = boards.length;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var i = 0, busy = false;
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function splitWords(el) {
+      if (el.dataset.split) return;
+      el.dataset.split = "1";
+      function walk(node) {
+        if (node.nodeType === 3) {
+          var parts = node.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement("span");
+            s.className = "w";
+            s.textContent = p;
+            frag.appendChild(s);
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1) {
+          Array.prototype.slice.call(node.childNodes).forEach(walk);
+        }
+      }
+      Array.prototype.slice.call(el.childNodes).forEach(walk);
+      var words = el.querySelectorAll(".w");
+      for (var w = 0; w < words.length; w++) words[w].style.setProperty("--i", w);
+    }
+    boards.forEach(function (b) {
+      b.querySelectorAll("h1, h2, .t").forEach(splitWords);
+    });
+    function go(n) {
+      i = Math.max(0, Math.min(total - 1, n));
+      if (track) {
+        track.style.transition = reduce ? "none" : "transform .9s cubic-bezier(.77, 0, .175, 1)";
+        track.style.transform = "translate3d(" + (-i * 100) + "vw,0,0)";
+      }
+      boards.forEach(function (b, idx) {
+        b.classList.toggle("is-in", idx === i);
+        b.style.setProperty("--par", String(idx - i));
+      });
+      if (count) count.textContent = pad(i + 1) + " / " + pad(total);
+      if (bar) bar.style.width = (total > 1 ? (i / (total - 1)) * 100 : 0) + "%";
+    }
+    function step(dir) {
+      if (busy) return;
+      var next = i + dir;
+      if (next < 0 || next >= total) return;
+      busy = true;
+      go(next);
+      setTimeout(function () { busy = false; }, reduce ? 50 : 900);
+    }
+    window.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(d) < 6) return;
+      step(d > 0 ? 1 : -1);
+    }, { passive: false });
+    var touchY = 0;
+    window.addEventListener("touchstart", function (e) {
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener("touchend", function (e) {
+      var dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dy) < 40) return;
+      step(dy < 0 ? 1 : -1);
+    }, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault(); step(1);
+      }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault(); step(-1);
+      }
+    });
+    go(0);
+  })();
+</script>
+</body>
+</html>

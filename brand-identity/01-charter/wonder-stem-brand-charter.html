@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WONDER STEM® — Brand Charter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f3eee6;
+      --ink: #161616;
+      --orange: #ff6500;
+      --cyan: #00bfff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #111; font-family: Outfit, sans-serif; color: var(--ink); }
+    img { display: block; max-width: 100%; }
+    @page { size: 13.333in 7.5in; margin: 0; }
+    .s {
+      width: 13.333in; height: 7.5in; margin: 0 auto 12px;
+      position: relative; overflow: hidden;
+      page-break-after: always; break-after: page;
+    }
+    .cream { background: var(--cream); }
+    .ink { background: var(--ink); color: #fff; }
+    .pad { padding: .72in .8in; }
+    .t { font-family: "Space Grotesk", Outfit, sans-serif; }
+    .k {
+      font-size: 13px; letter-spacing: .28em; text-transform: uppercase;
+      font-weight: 600; color: var(--orange);
+    }
+    h1 { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.04em; line-height: .92; }
+    h2 { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.03em; line-height: 1; font-size: 56px; }
+    p { font-size: 18px; line-height: 1.5; color: #6b645c; }
+    .ink p { color: #c9c3bb; }
+    .lock { background: #fff; display: inline-flex; box-shadow: 0 12px 30px rgba(0,0,0,.12); transition: transform .35s ease, box-shadow .35s ease; }
+    .lock img { height: 52px; width: auto; }
+    .arc { position: absolute; border: 28px solid var(--orange); border-radius: 50%; pointer-events: none; }
+    .swatch { display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 24px; transition: transform .4s ease, filter .4s ease; }
+    .icon-box { text-align: center; transition: transform .35s ease; }
+    .icon-box svg { width: 56px; height: 56px; margin: 0 auto 14px; transition: filter .35s ease, transform .35s ease; }
+    .icon-box span { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .ui-prog, .ui-nav { display: none; }
+    .card {
+      padding: 18px 20px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(16,24,40,.94), rgba(8,12,22,.94));
+      border: 1px solid rgba(0,191,255,.22); color: #fff;
+    }
+    .w { display: inline-block; }
+    @media print {
+      html, body { background: #fff; }
+      .pin, .stage, .h-track { display: contents; }
+      .s { width: 13.333in; height: 7.5in; margin: 0; }
+      .ui-prog, .ui-nav { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; }
+    }
+    @media screen {
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+      .pin, .stage { height: 100vh; overflow: hidden; }
+      .h-track {
+        display: flex; height: 100vh; will-change: transform;
+        transition: transform .9s cubic-bezier(.77, 0, .175, 1);
+      }
+      .s { flex: 0 0 100vw; width: 100vw; height: 100vh; margin: 0; }
+      h1 { font-size: clamp(48px, 8vw, 120px); }
+      h2 { font-size: clamp(32px, 4.2vw, 72px); }
+      p { font-size: clamp(14px, 1.25vw, 20px); }
+      .lock:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(255,101,0,.28); }
+      .icon-box:hover { transform: translateY(-8px); }
+      .icon-box:hover svg { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(255,101,0,.55)); }
+      .swatch:hover { transform: translateY(-6px); filter: brightness(1.06); }
+      .arc { animation: arcPulse 5s ease-in-out infinite; }
+      .kb, .para {
+        will-change: transform;
+        transform: translate3d(calc(var(--par, 0) * -14%), 0, 0) scale(1.16);
+      }
+      .shift { transform: translate3d(calc(var(--par, 0) * 8%), 0, 0); }
+      html.js .s:not(.is-in) .k,
+      html.js .s:not(.is-in) .lock,
+      html.js .s:not(.is-in) p {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      .s.is-in .k, .s.is-in .lock, .s.is-in p {
+        opacity: 1; transform: none;
+        transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+      }
+      .s.is-in .lock { transition-delay: .12s; }
+      .s.is-in p { transition-delay: .18s; }
+      html.js .s:not(.is-in) .w {
+        opacity: 0; filter: blur(8px);
+        transform: translateY(1.15em) rotate(6deg);
+      }
+      .s.is-in .w {
+        opacity: 1; filter: none; transform: none;
+        transition: opacity .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+        transition-delay: calc(var(--i) * 45ms);
+      }
+      .ui-prog {
+        display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+        height: 3px; background: rgba(255,255,255,.12);
+      }
+      .ui-prog span {
+        display: block; height: 100%; width: 0; background: #ff6500;
+        box-shadow: 0 0 12px #ff6500;
+      }
+      .ui-nav {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+        align-items: center; justify-content: space-between;
+        padding: 16px 22px 18px;
+        background: linear-gradient(180deg, transparent, rgba(5,7,15,.72));
+        font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #fff;
+      }
+      .ui-nav a { color: #ff8a24; text-decoration: none; }
+      .ui-nav a:hover { color: #fff; }
+      .hint { opacity: .55; }
+    }
+    @keyframes arcPulse { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="pin" id="pin"><div class="stage"><div class="h-track" id="track">
+
+<section class="s ink">
+  <img class="kb para" src="gallery/robotics-lab.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.4);" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,18,.9) 0%,rgba(18,18,18,.4) 58%,transparent 100%);"></div>
+  <div style="position:absolute;left:.8in;top:.65in;z-index:2;" class="lock"><img src="logo.jpg" alt="" style="height:34px;" /></div>
+  <div class="shift" style="position:absolute;left:.8in;top:2.1in;z-index:2;max-width:7.2in;">
+    <p class="k">Version A · Presentation</p>
+    <h1 style="font-size:104px;color:#fff;margin-top:10px;">Brand<br /><span style="color:var(--orange);">charter</span></h1>
+    <p style="color:#e8e2d8;font-size:22px;margin-top:20px;max-width:6.2in;">A strong identity for an on-campus robotics lab.</p>
+    <p style="margin-top:26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.8;">Strategy · Design · Coherence</p>
+  </div>
+  <div style="position:absolute;right:.7in;top:1.5in;z-index:2;width:4.5in;">
+    <img src="logo.jpg" alt="WONDER STEM" style="width:100%;background:#fff;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.35);" />
+  </div>
+</section>
+
+<section class="s cream pad">
+  <div class="arc" style="width:7.2in;height:7.2in;right:-2.6in;bottom:-3.1in;"></div>
+  <h2 style="font-size:78px;margin-top:.1in;">Contents</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;max-width:7.4in;margin-top:.5in;position:relative;z-index:2;">
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">01</span> Brand positioning</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">02</span> Our mission</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">03</span> Logo</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">04</span> Logo variants</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">05</span> Colour</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">06</span> Typography</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">07</span> Graphic elements</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">08</span> Iconography</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">09</span> Photography</p>
+    <p class="t" style="font-size:22px;color:var(--ink);"><span style="color:var(--orange);font-weight:700;margin-right:14px;">10</span> Applications</p>
+  </div>
+  <p style="position:absolute;left:.8in;bottom:.5in;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#8a8378;">WONDER STEM® · LSCL Robotics Pvt. Ltd.</p>
+</section>
+
+<section class="s ink pad" style="background:linear-gradient(115deg,#1a1a1a 0%,#1a1a1a 58%,#ff6500 58%,#ff6500 100%);">
+  <div style="max-width:6.6in;">
+    <p class="t" style="font-size:180px;line-height:.8;color:var(--orange);font-weight:700;">01</p>
+    <h2 style="font-size:52px;margin:8px 0 18px;">Brand<br />positioning</h2>
+    <p style="color:#d8d2c8;font-size:20px;max-width:5.8in;">A brand for principals, not playgrounds. WONDER STEM® is the education face of LSCL Robotics Pvt. Ltd. — a lab inside the school timetable.</p>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:.7in;align-items:center;height:100%;">
+    <div>
+      <p class="k">02 · Mission</p>
+      <h2 style="margin:14px 0 18px;">Our mission</h2>
+      <p style="font-size:20px;max-width:5.8in;">Children learn STEM by building things that move, sense and respond. We install kits, trainers and a K–10 curriculum inside the school — not in malls, not as weekend clubs.</p>
+      <p style="margin-top:18px;font-size:20px;max-width:5.8in;">Japanese method. Indian campus. Named schools only: Blooming Buds High School, Hyderabad, and Indus International Schools in Pune and Hyderabad.</p>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div style="width:4.4in;height:4.4in;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.12);">
+        <img src="gallery/students-building.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:.6in;align-items:center;height:100%;">
+    <div>
+      <p class="k">03 · Logo</p>
+      <h2 style="margin:12px 0 16px;">Our logo</h2>
+      <p style="font-size:20px;">The master lockup is the two-band mark: WONDER STEM® on white, LSCL ROBOTICS PVT. LTD. on signal orange. Never redraw, retype or split the bands.</p>
+      <p style="margin-top:16px;font-size:16px;">Clear space = height of the orange bar. Minimum 28 mm print · 140 px screen.</p>
+    </div>
+    <div style="background:#fff;height:4.8in;display:flex;align-items:center;justify-content:center;padding:.5in;box-shadow:0 16px 40px rgba(0,0,0,.06);">
+      <img src="logo.jpg" alt="WONDER STEM lockup" style="width:100%;" />
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">04 · Variants</p>
+  <h2 style="font-size:44px;margin:8px 0 22px;">Logo variants</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;height:4.55in;">
+    <div style="background:#fff;display:flex;align-items:center;justify-content:center;padding:28px;"><img src="logo.jpg" alt="" style="width:100%;" /></div>
+    <div style="background:#161616;display:flex;align-items:center;justify-content:center;padding:28px;"><div class="lock"><img src="logo.jpg" alt="" style="height:42px;" /></div></div>
+    <div style="background:#ff6500;display:flex;align-items:center;justify-content:center;padding:28px;"><div class="lock"><img src="logo.jpg" alt="" style="height:42px;" /></div></div>
+    <div style="background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+      <div style="width:92px;height:92px;background:#161616;color:#ff6500;display:flex;align-items:center;justify-content:center;font-family:Space Grotesk,sans-serif;font-weight:700;font-size:32px;">WS</div>
+      <p style="font-size:13px;">Monogram / favicon</p>
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">05 · Colour</p>
+  <h2 style="font-size:44px;margin:8px 0 22px;">Brand colours</h2>
+  <div style="display:grid;grid-template-columns:1.3fr .9fr .9fr .9fr;height:4.55in;">
+    <div class="swatch" style="background:#ff6500;"><p class="t" style="color:#161616;font-size:28px;font-weight:700;">Signal Orange</p><p style="color:#161616;margin-top:8px;">#FF6500<br />RGB 255 101 0</p></div>
+    <div class="swatch" style="background:#161616;"><p class="t" style="color:#fff;font-size:24px;font-weight:700;">Ink</p><p style="color:#c9c3bb;margin-top:8px;">#161616<br />#05070F site</p></div>
+    <div class="swatch" style="background:#00bfff;"><p class="t" style="color:#041018;font-size:24px;font-weight:700;">Electric Cyan</p><p style="color:#041018;margin-top:8px;">#00BFFF</p></div>
+    <div class="swatch" style="background:#f3eee6;border:1px solid #ddd4c6;"><p class="t" style="color:#161616;font-size:24px;font-weight:700;">Cream</p><p style="margin-top:8px;">#F3EEE6<br />Print / charter</p></div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">06 · Typography</p>
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:.6in;align-items:center;margin-top:.2in;">
+    <div>
+      <p class="t" style="font-size:210px;line-height:.8;color:var(--ink);font-weight:700;">Aa</p>
+      <p class="t" style="font-size:42px;margin-top:8px;">Space Grotesk</p>
+      <p style="margin-top:6px;">Headlines · 500–700</p>
+    </div>
+    <div>
+      <p style="font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:600;">Body</p>
+      <p style="font-size:36px;color:var(--ink);font-weight:600;margin:6px 0 10px;">Outfit</p>
+      <p style="font-size:26px;color:var(--ink);margin-bottom:20px;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789</p>
+      <p style="font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:700;">LEARN · INNOVATE · EXCEL</p>
+      <p style="margin-top:8px;font-size:15px;">Orbitron is used only for kickers and stats — never for paragraphs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">07 · Graphic elements</p>
+  <h2 style="font-size:44px;margin:8px 0 20px;">Graphic system</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;height:4.5in;">
+    <div style="background:#161616;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <div style="width:220px;height:220px;border:18px solid #ff6500;border-radius:50%;"></div>
+    </div>
+    <div style="background:#ff6500;display:flex;align-items:center;justify-content:center;">
+      <svg width="220" height="220" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="8" fill="#161616"/>
+        <circle cx="100" cy="100" r="36" fill="none" stroke="#161616" stroke-width="10"/>
+        <circle cx="100" cy="100" r="68" fill="none" stroke="#161616" stroke-width="10"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#161616" stroke-width="10"/>
+      </svg>
+    </div>
+    <div style="overflow:hidden;"><img src="hero-robot-hand.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" /></div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">08 · Iconography</p>
+  <h2 style="font-size:44px;margin:8px 0 28px;">Icons</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+    <div class="icon-box"><svg viewBox="0 0 64 64" fill="none" stroke="#ff6500" stroke-width="2.4"><rect x="18" y="22" width="28" height="22" rx="3"/><circle cx="26" cy="33" r="3"/><circle cx="38" cy="33" r="3"/><path d="M32 14v8M24 48v6M40 48v6M20 18h24"/></svg><span>Build</span></div>
+    <div class="icon-box"><svg viewBox="0 0 64 64" fill="none" stroke="#ff6500" stroke-width="2.4"><path d="M20 40c0-8 5-14 12-14s12 6 12 14"/><circle cx="32" cy="22" r="6"/><path d="M14 50h36"/></svg><span>Learn</span></div>
+    <div class="icon-box"><svg viewBox="0 0 64 64" fill="none" stroke="#ff6500" stroke-width="2.4"><path d="M12 28 L32 14 L52 28 V50 H12 Z"/><path d="M26 50V36h12v14"/></svg><span>Campus</span></div>
+    <div class="icon-box"><svg viewBox="0 0 64 64" fill="none" stroke="#ff6500" stroke-width="2.4"><circle cx="32" cy="32" r="16"/><path d="M32 16v32M16 32h32"/><ellipse cx="32" cy="32" rx="8" ry="16"/></svg><span>Japan method</span></div>
+  </div>
+  <p style="text-align:center;margin-top:.5in;">Line icons only. Orange on cream, or white on ink. Never cartoon characters on the mark.</p>
+</section>
+
+<section class="s cream" style="padding:0;display:grid;grid-template-columns:1.35fr .65fr .65fr;">
+  <div style="position:relative;">
+    <img src="gallery/robotics-kits.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+    <div style="position:absolute;left:.6in;bottom:.5in;"><p class="k" style="color:#fff;">09 · Photography</p><h2 style="font-size:42px;color:#fff;margin-top:8px;">Show the bench.</h2></div>
+  </div>
+  <img src="gallery/workshop.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+  <img src="gallery/coding-class.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+</section>
+
+<section class="s ink pad" style="background:linear-gradient(115deg,#ff6500 0%,#ff6500 42%,#161616 42%,#161616 100%);">
+  <p class="t" style="font-size:180px;line-height:.8;color:#161616;font-weight:700;">10</p>
+  <h2 style="font-size:48px;margin:10px 0 16px;color:#fff;">Applications</h2>
+  <p style="color:#fff;max-width:5.2in;font-size:20px;">The lockup, orange, and type move from the website onto cards, letters, the lab door and social crops — never onto a new logo.</p>
+</section>
+
+<section class="s cream pad">
+  <p class="k">11 · Print</p>
+  <h2 style="font-size:40px;margin:6px 0 18px;">Stationery</h2>
+  <div style="display:flex;gap:.55in;align-items:flex-end;height:4.7in;">
+    <div style="width:3.9in;height:2.45in;background:#161616;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 22px 40px rgba(0,0,0,.18);transform:rotate(-6deg);">
+      <div class="lock"><img src="logo.jpg" alt="" style="height:22px;" /></div>
+      <p style="color:#ddd;font-size:12px;line-height:1.5;">LSCL Robotics Pvt. Ltd.<br />#644, 2nd Floor, 11th Main<br />4th Block, Koramangala 560034<br />080-41602211</p>
+    </div>
+    <div style="width:3.9in;height:2.45in;background:#ff6500;padding:28px;display:flex;align-items:flex-end;box-shadow:0 22px 40px rgba(0,0,0,.12);transform:rotate(5deg);">
+      <span style="letter-spacing:.18em;font-size:12px;font-weight:700;text-transform:uppercase;">Learn · Innovate · Excel</span>
+    </div>
+    <div style="flex:1;height:4.5in;background:#fff;padding:32px 28px;position:relative;box-shadow:0 22px 40px rgba(0,0,0,.1);">
+      <div class="lock"><img src="logo.jpg" alt="" style="height:20px;" /></div>
+      <div style="width:28px;height:4px;background:#ff6500;margin:12px 0 16px;"></div>
+      <p style="font-size:12px;">18 November 2026</p>
+      <p class="t" style="font-size:18px;color:var(--ink);margin:10px 0;">Proposal · On-campus lab</p>
+      <p style="font-size:13px;">Dear Principal, WONDER STEM® installs a dedicated robotics lab inside your timetable.</p>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:18px;background:#ff6500;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">12 · Digital</p>
+  <h2 style="font-size:40px;margin:6px 0 16px;">Website &amp; social</h2>
+  <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:.5in;align-items:center;">
+    <div style="background:#161616;padding:10px 10px 0;border-radius:10px 10px 0 0;">
+      <div style="display:flex;gap:6px;padding:0 6px 8px;"><i style="width:10px;height:10px;border-radius:50%;background:#ff5f57;display:block;"></i><i style="width:10px;height:10px;border-radius:50%;background:#febc2e;display:block;"></i><i style="width:10px;height:10px;border-radius:50%;background:#28c840;display:block;"></i></div>
+      <div style="height:3.85in;background:#05070f;position:relative;overflow:hidden;">
+        <img src="banner-hero.jpg" alt="" style="position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;" />
+        <div style="position:absolute;left:16px;top:14px;" class="lock"><img src="logo.jpg" alt="" style="height:18px;" /></div>
+        <div style="position:absolute;left:16px;top:70px;max-width:46%;">
+          <p class="t" style="color:#fff;font-size:22px;">Robotics as the Tool.</p>
+          <p class="t" style="color:#ff6500;font-size:22px;">STEM as the Outcome.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:18px;margin-bottom:14px;">Dark-first website. Enquire is always orange. Lockup always on a white tile. Forms must not fake send.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:#161616;color:#fff;padding:16px;min-height:1.6in;display:flex;flex-direction:column;justify-content:space-between;"><span class="k" style="font-size:10px;">Feed</span><span class="t" style="color:#fff;font-size:18px;">Build it. Then it moves.</span></div>
+        <div style="background:#ff6500;padding:16px;min-height:1.6in;display:flex;flex-direction:column;justify-content:space-between;"><span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;">Story</span><span class="t" style="font-size:18px;">A lab inside the timetable.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <p class="k">13 · Voice</p>
+  <h2 style="font-size:44px;margin:8px 0 22px;">Say this. Never that.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;height:4.5in;">
+    <div style="background:#161616;padding:40px 36px;">
+      <p class="k">Do</p>
+      <p class="t" style="color:#fff;font-size:26px;margin-top:22px;line-height:1.35;">“We set up the lab inside your timetable.”</p>
+      <p class="t" style="color:#fff;font-size:26px;margin-top:18px;line-height:1.35;">“Students assemble, sense, program, present.”</p>
+    </div>
+    <div style="background:#fff;padding:40px 36px;">
+      <p class="k">Don’t</p>
+      <p class="t" style="font-size:26px;margin-top:22px;line-height:1.35;text-decoration:line-through;opacity:.4;">“World’s best preschool robotics.”</p>
+      <p class="t" style="font-size:26px;margin-top:18px;line-height:1.35;text-decoration:line-through;opacity:.4;">“Guaranteed IIT / AI genius.”</p>
+    </div>
+  </div>
+</section>
+
+<section class="s cream pad">
+  <div class="arc" style="width:6.4in;height:6.4in;right:-2.2in;top:-2.4in;"></div>
+  <div class="arc" style="width:3.2in;height:3.2in;right:.4in;bottom:.3in;border-width:22px;"></div>
+  <div style="position:relative;z-index:2;max-width:8.2in;margin-top:.3in;">
+    <div class="lock" style="margin-bottom:24px;"><img src="logo.jpg" alt="" /></div>
+    <h1 style="font-size:72px;">Build it.<br /><span style="color:var(--orange);">Then it moves.</span></h1>
+    <p style="margin-top:18px;font-size:20px;max-width:6.5in;">WONDER STEM® brand charter · November 2026 · LSCL Robotics Pvt. Ltd., Koramangala, Bengaluru.</p>
+    <div style="display:flex;gap:42px;margin-top:32px;">
+      <div><p class="t" style="font-size:32px;color:var(--orange);font-weight:700;">20+</p><p style="font-size:14px;">Years</p></div>
+      <div><p class="t" style="font-size:32px;color:var(--orange);font-weight:700;">100+</p><p style="font-size:14px;">Japan centres</p></div>
+      <div><p class="t" style="font-size:32px;color:var(--orange);font-weight:700;">30+</p><p style="font-size:14px;">Indian schools</p></div>
+      <div><p class="t" style="font-size:32px;color:var(--orange);font-weight:700;">20,000+</p><p style="font-size:14px;">Students</p></div>
+    </div>
+    <p style="margin-top:28px;font-size:16px;">contact@lsclrobotics.com · 080-41602211</p>
+  </div>
+</section>
+
+</div></div></div>
+<div class="ui-prog" aria-hidden="true"><span id="prog"></span></div>
+<nav class="ui-nav">
+  <a href="../index.html">All versions</a>
+  <span id="count">01 / 16</span>
+  <span class="hint">Scroll down → next slide</span>
+  <a href="../02-behance/wonder-stem-behance.html">Version B →</a>
+</nav>
+<script>
+  document.documentElement.classList.add("js");
+  (function () {
+    var track = document.getElementById("track");
+    var boards = document.querySelectorAll(".s");
+    var bar = document.getElementById("prog");
+    var count = document.getElementById("count");
+    var total = boards.length;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var i = 0, busy = false;
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function splitWords(el) {
+      if (el.dataset.split) return;
+      el.dataset.split = "1";
+      function walk(node) {
+        if (node.nodeType === 3) {
+          var parts = node.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement("span");
+            s.className = "w";
+            s.textContent = p;
+            frag.appendChild(s);
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1) {
+          Array.prototype.slice.call(node.childNodes).forEach(walk);
+        }
+      }
+      Array.prototype.slice.call(el.childNodes).forEach(walk);
+      var words = el.querySelectorAll(".w");
+      for (var w = 0; w < words.length; w++) words[w].style.setProperty("--i", w);
+    }
+    boards.forEach(function (b) {
+      b.querySelectorAll("h1, h2").forEach(splitWords);
+    });
+    function go(n) {
+      i = Math.max(0, Math.min(total - 1, n));
+      if (track) {
+        track.style.transition = reduce ? "none" : "transform .9s cubic-bezier(.77, 0, .175, 1)";
+        track.style.transform = "translate3d(" + (-i * 100) + "vw,0,0)";
+      }
+      boards.forEach(function (b, idx) {
+        b.classList.toggle("is-in", idx === i);
+        b.style.setProperty("--par", String(idx - i));
+      });
+      if (count) count.textContent = pad(i + 1) + " / " + pad(total);
+      if (bar) bar.style.width = (total > 1 ? (i / (total - 1)) * 100 : 0) + "%";
+    }
+    function step(dir) {
+      if (busy) return;
+      var next = i + dir;
+      if (next < 0 || next >= total) return;
+      busy = true;
+      go(next);
+      setTimeout(function () { busy = false; }, reduce ? 50 : 900);
+    }
+    window.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(d) < 6) return;
+      step(d > 0 ? 1 : -1);
+    }, { passive: false });
+    var touchY = 0;
+    window.addEventListener("touchstart", function (e) {
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener("touchend", function (e) {
+      var dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dy) < 40) return;
+      step(dy < 0 ? 1 : -1);
+    }, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault(); step(1);
+      }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault(); step(-1);
+      }
+    });
+    go(0);
+  })();
+</script>
+</body>
+</html>
